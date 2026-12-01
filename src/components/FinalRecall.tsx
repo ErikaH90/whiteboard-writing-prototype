@@ -1,4 +1,5 @@
 import { finalRecallQuestions } from "../data/lessons";
+import { PasteNotice, useOwnWriting } from "../lib/ownWriting";
 import { AfterWriting, BoardSequence, BoardStep, Written } from "./BoardWriting";
 
 type Props = {
@@ -11,6 +12,7 @@ type Props = {
 };
 
 export default function FinalRecall({ index, answers, onAnswer, onPrevious, onNext, onComplete }: Props) {
+  const ownWriting = useOwnWriting();
   const question = finalRecallQuestions[index];
   const answer = answers[index] ?? "";
   const isLastQuestion = index === finalRecallQuestions.length - 1;
@@ -28,12 +30,14 @@ export default function FinalRecall({ index, answers, onAnswer, onPrevious, onNe
       <textarea
         className="check-in-answer final-recall-answer"
         id="final-recall-answer"
+        {...ownWriting.guard}
         maxLength={2_000}
         onChange={(event) => onAnswer(index, event.target.value)}
         placeholder={question.placeholder}
         rows={3}
         value={answer}
       />
+      <PasteNotice text={ownWriting.notice} />
       <p className="session-privacy-note">Svaren stannar i den här sessionen och skickas inte till AI.</p>
       <div className="final-recall-actions">
         {index > 0 && (

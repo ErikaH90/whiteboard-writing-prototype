@@ -2,6 +2,7 @@ import { useState, type FormEvent } from "react";
 import EddaFeedback from "./EddaFeedback";
 import type { LearningEvidence, Lesson } from "../data/lessons";
 import { submitCheckIn, type CheckInFeedback, type LearningContext } from "../lib/coachApi";
+import { PasteNotice, useOwnWriting } from "../lib/ownWriting";
 import { AfterWriting, BoardSequence, BoardStep, Written } from "./BoardWriting";
 
 type Props = {
@@ -23,6 +24,7 @@ export default function LessonEntryCheck({
   onEvidence,
   onComplete,
 }: Props) {
+  const ownWriting = useOwnWriting();
   const [answer, setAnswer] = useState("");
   const [feedback, setFeedback] = useState<CheckInFeedback | null>(null);
   const [requestError, setRequestError] = useState<string | null>(null);
@@ -102,6 +104,7 @@ export default function LessonEntryCheck({
         <textarea
           className="check-in-answer"
           id="entry-check-answer"
+          {...ownWriting.guard}
           maxLength={2_000}
           onChange={(event) => {
             setAnswer(event.target.value);
@@ -112,6 +115,7 @@ export default function LessonEntryCheck({
           rows={3}
           value={answer}
         />
+        <PasteNotice text={ownWriting.notice} />
         {feedback && (
           <EddaFeedback feedback={feedback} />
         )}

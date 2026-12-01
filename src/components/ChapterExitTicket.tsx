@@ -1,6 +1,7 @@
 import { useId, useState, type FormEvent } from "react";
 import EddaFeedback, { EddaMark } from "./EddaFeedback";
 import type { ExitTicketStep, LearningEvidence, Lesson, SkillId } from "../data/lessons";
+import { PasteNotice, useOwnWriting } from "../lib/ownWriting";
 import { AfterWriting, Written } from "./BoardWriting";
 import { submitCheckIn, type CheckInFeedback, type LearningContext } from "../lib/coachApi";
 
@@ -19,6 +20,7 @@ type Props = {
 const maxAttempts = 10;
 
 export default function ChapterExitTicket({ lesson, exitTicket, priorEvidence, onEvidence, achievements = [], firstAnswer = null, onDone }: Props) {
+  const ownWriting = useOwnWriting();
   const [stepIndex, setStepIndex] = useState(0);
   const [answers, setAnswers] = useState<string[]>([]);
   const [attempts, setAttempts] = useState<number[]>([]);
@@ -133,12 +135,14 @@ export default function ChapterExitTicket({ lesson, exitTicket, priorEvidence, o
       <textarea
         className="check-in-answer"
         id={answerId}
+        {...ownWriting.guard}
         maxLength={2_000}
         onChange={(event) => updateAnswer(event.target.value)}
         placeholder={step.placeholder}
         rows={3}
         value={answer}
       />
+      <PasteNotice text={ownWriting.notice} />
       {requestError && <p className="check-in-error" role="alert">{requestError}</p>}
       {feedback && (
         <EddaFeedback feedback={feedback} />

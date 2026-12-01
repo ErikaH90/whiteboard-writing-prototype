@@ -4207,3 +4207,19 @@ button.topbar-map[aria-expanded="true"] {
   font-size: 15px;
   line-height: 1.4;
 }
+
+/* Own writing: the notice shown when text from outside was stopped from being pasted. */
+.paste-notice {
+  margin: 6px 0;
+  padding: 9px 11px;
+  border: 1px solid #d9d3ee;
+  border-radius: 9px;
+  background: #f7f5fd;
+  color: #4b3f8f;
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.paste-notice:has(+ .editor-wrap) {
+  margin: 6px 30px 0;
+}

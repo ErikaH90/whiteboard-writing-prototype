@@ -132,6 +132,12 @@ Testerna ska skydda elevens självständiga skrivande, lektionsprogressionen, se
 - Elevens val sparas i webbläsaren och kan återställas.
 - Större text behåller sin storlek i exempeltexten (rullas i stället för att krympas), bakgrundsfärgen byts och läslinjalen följer pekaren.
 
+### Eleven skriver själv
+
+- En längre text utifrån som klistras in eller dras in i skrivytan eller ett svarsfält stoppas, fältet är oförändrat och eleven får en förklaring.
+- Ett enstaka ord går att klistra in.
+- Text som eleven själv har skrivit och klippt ut går att klistra in igen.
+
 ### Markeringar och kommentarer
 
 - **MARK-01:** varje markering återger exakt den delsträng och de positioner som analysen avser.

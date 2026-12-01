@@ -25,6 +25,10 @@ Edda ska inte göra jobbet åt eleven. Fyra regler gäller i hela lektionen:
 - **Pröva och se.** Efter skrivuppgiften ger Edda en sak att pröva. Eleven ändrar i sin text och ber Edda titta igen, och Edda säger då vad som blev bättre. En omgång räcker; eleven kan också gå vidare utan att pröva.
 - **Visa i din egen text.** I egenkontrollen bockar eleven inte av påståenden. Eleven ber Edda visa var i den egna texten påståendet syns, och Edda markerar stället med gult. Finns det inget sådant ställe får eleven veta det och kan lägga till det själv. Edda pekar bara; hon skriver eller ändrar ingenting.
 
+### Eleven skriver texten själv, ord för ord
+
+Text utifrån går inte att klistra in eller dra in i skrivytan eller i svarsfälten. Ett enstaka ord eller namn (högst 25 tecken) går igenom; allt längre stoppas, och eleven får veta varför i en lugn rad utan anklagelse. Det eleven själv har skrivit i appen går att klippa ut, kopiera och flytta, eftersom bearbetning bygger på att flytta egna meningar. Även exempeltexten räknas som text utifrån. Skyddet stoppar inklistring, inte avskrift: en elev som läser en färdig text i ett annat fönster och skriver av den märks inte här.
+
 ## Hänsyn till kognitiv belastning
 
 - **En sak i taget, som eleven själv arbetar med.** Varje del av genomgången är en egen fråga som eleven besvarar i texten, så det finns inga långa sträckor där eleven bara läser.

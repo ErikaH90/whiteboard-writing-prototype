@@ -30,6 +30,7 @@ import {
   type WritingTopic,
 } from "./data/topics";
 import { useFitToHeight } from "./lib/useFitToHeight";
+import { PasteNotice, useOwnWriting } from "./lib/ownWriting";
 import { setSoundOn, useSoundOn } from "./lib/eddaVoice";
 import { challengeFor, taskAt, type Challenge } from "./lib/challenge";
 import { readingStyle, takesMoreRoom, useReadingSettings } from "./lib/readingSettings";
@@ -433,6 +434,8 @@ function App() {
       setProfileSaveError(true);
     }
   }, [learnerProfile, profileLoadError]);
+
+  const ownWriting = useOwnWriting();
 
   function updateDraft(value: string) {
     reviewRequestId.current += 1;
@@ -1986,9 +1989,11 @@ function App() {
           )}
           {findings?.length === 0 && reviewSource === "request" && <p className="empty-review" role="status">Läs ändå texten själv – AI kan missa saker.</p>}
 
+          <PasteNotice text={ownWriting.notice} />
           <div className="editor-wrap" ref={editorWrapRef}>
             <textarea
               ref={editorRef}
+              {...ownWriting.guard}
               className={`text-editor ${textMarks.length ? "has-inline-findings" : ""} ${isRevising ? "is-revising" : ""}`}
               value={activeDraft}
               onChange={(event) => updateDraft(event.target.value)}

@@ -6,6 +6,7 @@ import {
   type CheckInFeedback,
   type LearningContext,
 } from "../lib/coachApi";
+import { PasteNotice, useOwnWriting } from "../lib/ownWriting";
 import { AfterWriting, Written } from "./BoardWriting";
 import ChapterExitTicket from "./ChapterExitTicket";
 
@@ -45,6 +46,7 @@ function LessonCheckInForm({ lesson, phaseIndex, priorEvidence, onEvidence, onAt
   const mode = checkIn.mode;
   const question = checkIn.question;
   const answerId = useId();
+  const ownWriting = useOwnWriting();
   const [selectedOption, setSelectedOption] = useState<number | null>(null);
   const [writtenAnswer, setWrittenAnswer] = useState("");
   const [showHint, setShowHint] = useState(false);
@@ -142,6 +144,7 @@ function LessonCheckInForm({ lesson, phaseIndex, priorEvidence, onEvidence, onAt
           <textarea
             className="check-in-answer"
             id={answerId}
+            {...ownWriting.guard}
             onChange={(event) => {
               setWrittenAnswer(event.target.value);
               setSelectedOption(null);
@@ -152,6 +155,7 @@ function LessonCheckInForm({ lesson, phaseIndex, priorEvidence, onEvidence, onAt
             rows={2}
             value={writtenAnswer}
           />
+          <PasteNotice text={ownWriting.notice} />
         </>
       )}
       {showHint && <p className="check-in-hint">{lesson.hint}</p>}

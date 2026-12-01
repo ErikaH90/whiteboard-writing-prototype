@@ -626,3 +626,33 @@ test("student can make the text on the writing surface easier to read", async ({
   await page.mouse.move(card.x + card.width / 2, card.y + card.height / 2);
   await expect(page.locator(".reading-ruler")).toBeVisible();
 });
+
+test("text from outside cannot be pasted into the writing surface, but the student's own text can be moved", async ({ page }) => {
+  await page.route("**/api/check-in", async (route) => {
+    await route.fulfill({
+      status: 200,
+      contentType: "application/json",
+      body: JSON.stringify({ kind: "on_track", feedback: "Du är på rätt spår." }),
+    });
+  });
+  await page.goto("/?fri");
+  await startLesson(page);
+  await completeEntry(page);
+  await page.getByRole("button", { name: /Nästa steg/ }).click();
+
+  const editor = page.getByRole("textbox", { name: "Din argumenterande text" });
+  const paste = (text: string) => editor.evaluate((field, pasted) => {
+    const data = new DataTransfer();
+    data.setData("text/plain", pasted);
+    // True when the browser would go on and insert the text.
+    return field.dispatchEvent(new ClipboardEvent("paste", { clipboardData: data, bubbles: true, cancelable: true }));
+  }, text);
+
+  await editor.fill("Jag tycker att skoldagen ska börja senare än den gör i dag.");
+  expect(await paste("Det finns flera skäl till att skoldagen borde börja senare, och det viktigaste är sömnen.")).toBe(false);
+  await expect(page.getByText("Här skriver du texten själv, ord för ord.")).toBeVisible();
+  await expect(editor).toHaveValue("Jag tycker att skoldagen ska börja senare än den gör i dag.");
+
+  expect(await paste("skoldagen ska börja senare än den gör i dag")).toBe(true);
+  expect(await paste("sovmorgon")).toBe(true);
+});
