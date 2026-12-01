@@ -37,6 +37,8 @@ type Props = {
   onOpenTeacherView: () => void;
   /** The student chooses to practise more on a part. */
   onPractice: (skill: MapSkill) => void;
+  /** What the latest practice round changed, in words. */
+  gain?: string | null;
 };
 
 const rings: [number, number][] = [[26, 62], [62, 98], [98, 134]];
@@ -202,7 +204,7 @@ export function TopbarMap({ taught, levelOf, hasReading }: {
  * Each slice fills from the centre outwards in three steps as that part of the student's own
  * text develops. The levels are guidance from Edda, never a grade.
  */
-export default function ProgressMap({ taught, parts, selected, onSelect, onAssess, loading, error, isEmpty, isOutdated, onShare, isShared, shareError, onOpenTeacherView, onPractice }: Props) {
+export default function ProgressMap({ taught, parts, selected, onSelect, onAssess, loading, error, isEmpty, isOutdated, onShare, isShared, shareError, onOpenTeacherView, onPractice, gain = null }: Props) {
   const levelOf = (skill: MapSkill) => parts?.find((part) => part.skill === skill)?.level ?? null;
   const isReady = parts !== null && mapSkills.every(({ skill }) => (levelOf(skill) ?? 0) >= readyLevel);
   const chosen = parts?.find((part) => part.skill === selected) ?? null;
@@ -235,6 +237,7 @@ export default function ProgressMap({ taught, parts, selected, onSelect, onAsses
                 <p className="map-legend-note">Grön betyder redo. Klicka på en del om du vill ha tips av Edda.</p>
               </div>
             </div>
+            {gain && <p className="map-gain" role="status">{gain}</p>}
             {isReady && (
               <p className="map-ready-note" role="status">Alla delar är gröna. Du är redo för slutdiagnosen.</p>
             )}

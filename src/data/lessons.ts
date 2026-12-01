@@ -35,6 +35,8 @@ export type ExitTicketStep = {
   question: string;
   placeholder: string;
   focus: string;
+  /** Asked under the writing map instead of in the exit ticket, so that it can build on the map. */
+  afterMap?: true;
 };
 
 export type Lesson = {
@@ -211,6 +213,7 @@ export const lessons: Lesson[] = [
       },
       {
         learningProcess: "Metakognition och självbedömning",
+        afterMap: true,
         title: "Bedöm din inledning",
         question: "Vad i din inledning är du mest nöjd med, och vad var svårast att få till?",
         placeholder: "Reflektera över din inledning och din tes...",
@@ -280,6 +283,7 @@ export const lessons: Lesson[] = [
       },
       {
         learningProcess: "Metakognition och självbedömning",
+        afterMap: true,
         title: "Utvärdera dina egna resonemang",
         question: "Är det något resonemang i din text som du är särskilt nöjd med, och vad tyckte du var svårast att utveckla?",
         placeholder: "Reflektera över dina resonemang och vad som var svårast...",
@@ -349,6 +353,7 @@ export const lessons: Lesson[] = [
       },
       {
         learningProcess: "Metakognition och självbedömning",
+        afterMap: true,
         title: "Utvärdera din egen textbindning",
         question: "Vilka sambandsord använde du mest i din text, och vad tycker du var svårast när du skulle variera din textbindning?",
         placeholder: "Reflektera över din användning av sambandsord och vad som var svårt...",
@@ -418,6 +423,7 @@ export const lessons: Lesson[] = [
       },
       {
         learningProcess: "Metakognition och självbedömning",
+        afterMap: true,
         title: "Utvärdera din egen meningsbyggnad",
         question: "Vilken förändring i dina meningar är du mest nöjd med i din text, och vad tyckte du var klurigast att variera?",
         placeholder: "Reflektera över din egen meningsbyggnad och vad som var klurigast...",
@@ -487,6 +493,7 @@ export const lessons: Lesson[] = [
       },
       {
         learningProcess: "Metakognition och självbedömning",
+        afterMap: true,
         title: "Utvärdera ditt eget språk",
         question: "Vad i ditt språk, till exempel kommatecken, ordval eller grammatik, behöver du granska extra noga under bearbetningen?",
         placeholder: "Reflektera över din språkliga utveckling och vad som kräver granskning...",

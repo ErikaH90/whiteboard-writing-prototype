@@ -88,6 +88,10 @@ test("the chapter ends with the writing map, bound to the student's own text", a
   await expect(page.locator(".strength-mark")).toHaveText("skulle eleverna kunna koncentrera sig bättre");
   await expect(page.getByText("Vad leder det till för eleverna?")).toBeVisible();
 
+  // Textbindning is not yet green: practising it is the main choice, and going on the quiet one.
+  await expect(page.getByRole("button", { name: "Träna på textbindning först" })).toHaveClass(/primary-button/);
+  await expect(page.getByRole("button", { name: /Nästa kapitel/ })).toHaveClass(/quiet-button/);
+
   // The whole board is visible without scrolling.
   const board = page.locator(".board-surface");
   // The board is fitted to the screen: its last row is still inside the whiteboard.
@@ -129,6 +133,9 @@ test("the chapter ends with the writing map, bound to the student's own text", a
   await readAgain.click();
   // Back at the map, the practised part is chosen and shows what the work led to.
   await expect(wheel.getByRole("button", { name: "Textbindning: utvecklad" })).toHaveAttribute("aria-pressed", "true");
+  // The student sees in words what the practice gave, and going on is the main choice again.
+  await expect(page.locator(".map-gain")).toHaveText("Textbindning gick från grundläggande till utvecklad. Den delen är grön nu.");
+  await expect(page.getByRole("button", { name: /Nästa kapitel/ })).toHaveClass(/primary-button/);
   await editor.fill(draft);
   await page.getByRole("button", { name: /låt Edda titta igen/ }).click();
   await wheel.getByRole("button", { name: "Textbindning: grundläggande" }).click();

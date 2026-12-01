@@ -27,7 +27,7 @@ const maxAttempts = 10;
 export default function LessonCheckIn({ lesson, phaseIndex, priorEvidence, onEvidence, achievements, firstAnswer, onAttempt, checkIn }: Props) {
   return phaseIndex === 4
     ? lesson.exitTicket
-      ? <ChapterExitTicket lesson={lesson} exitTicket={lesson.exitTicket} priorEvidence={priorEvidence} onEvidence={onEvidence} achievements={achievements} firstAnswer={firstAnswer} onDone={onAttempt} />
+      ? <ChapterExitTicket lesson={lesson} exitTicket={lesson.exitTicket.filter((step) => !step.afterMap)} priorEvidence={priorEvidence} onEvidence={onEvidence} achievements={achievements} firstAnswer={firstAnswer} onDone={onAttempt} />
       : null
     : (
       <LessonCheckInForm

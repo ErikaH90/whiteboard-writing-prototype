@@ -138,6 +138,12 @@ Testerna ska skydda elevens självständiga skrivande, lektionsprogressionen, se
 - Ett enstaka ord går att klistra in.
 - Text som eleven själv har skrivit och klippt ut går att klistra in igen.
 
+### Träna innan eleven går vidare
+
+- När en genomgången del inte är grön är "Träna på … först" huvudknappen och Nästa kapitel den tysta.
+- Efter träningen säger en rad under kartan vad som ändrades, och Nästa kapitel är huvudknappen igen.
+- Under kartan svarar eleven på en fråga om vad kartan visar och kan gå direkt till träning på den del hen valde.
+
 ### Markeringar och kommentarer
 
 - **MARK-01:** varje markering återger exakt den delsträng och de positioner som analysen avser.

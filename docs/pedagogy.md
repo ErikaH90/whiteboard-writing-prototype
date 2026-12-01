@@ -33,7 +33,7 @@ Text utifrån går inte att klistra in eller dra in i skrivytan eller i svarsfä
 
 - **En sak i taget, som eleven själv arbetar med.** Varje del av genomgången är en egen fråga som eleven besvarar i texten, så det finns inga långa sträckor där eleven bara läser.
 - **Inga lösa trådar.** Edda avslutar med en fråga bara när eleven kan svara på den, alltså när svaret behöver ett nytt försök. Efter ett svar på rätt spår avslutar hon med ett påstående.
-- **Kort avslutning.** Exit ticketen har tre frågor: en om det eleven minns, en där eleven förklarar varför, och en om den egna texten.
+- **Kort avslutning.** Exit ticketen har två frågor: en om det eleven minns och en där eleven förklarar varför. Frågan om den egna texten kommer under skrivkartan.
 - **Ingen onödig väntan.** Bara rubrikerna på tavlan skrivs för hand; resten visas direkt.
 
 ## Kontrollfrågorna följer kapitlets innehåll
@@ -77,11 +77,11 @@ Elevens utkast är en pågående text från första momentet. Whiteboardens mode
 
 ## Exit ticket och kunskapsbefästning
 
-De fem första kapitlen avslutas med tre uppgifter i följande ordning:
+De fem första kapitlen avslutas med tre uppgifter i följande ordning. De två första är exit ticketen; den tredje kommer efter skrivkartan:
 
 1. **Återkallning (Retrieval practice):** eleven hämtar kunskap ur minnet utan svarsalternativ.
 2. **Självförklaring (Self-explanation):** eleven förklarar med egna ord varför strategin hjälper läsaren. Frågan ställer eleven inför ett läge ("vad händer för läsaren om …") så att svaret inte kan bli en upprepning av en regel.
-3. **Självbedömning:** eleven säger vad i den egna texten som fungerar och vad som var svårast, alltså sitt eget utvecklingsområde.
+3. **Självbedömning, under skrivkartan:** eleven läser av sin karta och säger vad den visar att texten har fått till och vilken del som ska bearbetas härnäst, alltså sitt eget utvecklingsområde. Edda svarar på elevens analys; hon gör den inte åt eleven. Har Edda inte läst texten ställs i stället kapitlets egen fråga om vad som fungerar och vad som var svårast.
 
 De övriga delarna ligger på andra ställen i lektionen, så att eleven inte gör samma sak två gånger:
 
@@ -154,6 +154,16 @@ Stegen grundläggande, utvecklad och välutvecklad räknas fram av hur många av
 ## Repetition och övning efter behärskning
 
 Från skrivkartan väljer eleven själv en del att träna mer på. Rundans innehåll följer hur väl eleven behärskar delen i sin egen text: ju mindre av delen som syns, desto mer repetition kommer först (exempel, sedan återkallning med egna ord), och den som har grunden går direkt till att pröva i sin text. Varje runda börjar med en mening om varför den ser ut som den gör och slutar med att Edda läser texten igen, så att eleven ser om övningen gav resultat. Eleven kan när som helst gå tillbaka till kartan.
+
+### Eleven ska vilja stanna tills delen sitter
+
+Ingen del är låst: Eddas läsning är ett stöd och inte säker nog att spärra på. I stället är det lättare och mer lockande att träna än att gå vidare:
+
+- **Elevens eget val leder till träning.** Efter självbedömningen under kartan erbjuds eleven att träna på den del hen själv nämnde, eller annars den minst utvecklade delen som inte är grön.
+- **Träningen är huvudvalet.** Så länge en genomgången del inte har nått "utvecklad" är huvudknappen "Träna på … först" och Nästa kapitel den tysta knappen. Varje del föreslås en gång per kapitel, så att förslaget aldrig blir en slinga.
+- **Vinsten syns.** När Edda har läst texten efter träningen färgas kartan om, och en rad säger vad som ändrades, till exempel "Textbindning gick från grundläggande till utvecklad".
+
+Träningen sker i kapitlets sista steg och i elevens egen text. Eleven byter inte kapitel, och bara delar som redan är genomgångna kan tränas.
 
 ## Nytt byggs på det eleven redan har
 

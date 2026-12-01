@@ -233,7 +233,6 @@ test("student completes the short chapter exit ticket", async ({ page }) => {
   const titles = [
     "Textens övergripande delar",
     "Varför tesen står tidigt",
-    "Bedöm din inledning",
   ];
 
   for (const [index, title] of titles.entries()) {
@@ -250,6 +249,14 @@ test("student completes the short chapter exit ticket", async ({ page }) => {
   await expect(done.getByRole("group", { name: "Din utveckling under lektionen" })).toContainText("En tes visar skribentens ståndpunkt.");
   await expect(done.getByRole("group", { name: "Din utveckling under lektionen" })).toContainText("Syntetiskt svar 1.");
   await expect(done).toContainText("Gå tillbaka till första frågan");
+
+  // Under the writing map the student judges their own text. Edda has not read the text here, so
+  // the chapter's own question is asked instead of the one about the map.
+  await page.getByRole("button", { name: "Fortsätt", exact: true }).click();
+  await expect(page.getByRole("heading", { name: "Bedöm din inledning" })).toBeVisible();
+  await page.getByRole("textbox", { name: "Din reflektion" }).fill("Syntetisk reflektion.");
+  await page.getByRole("button", { name: "Svara" }).click();
+  await expect(page.locator(".map-reflection").getByRole("status")).toContainText("Du kopplar svaret");
 });
 
 test("final diagnosis hides teaching support until completion and offers optional feedback", async ({ page }) => {

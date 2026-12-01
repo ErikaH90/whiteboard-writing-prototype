@@ -3,9 +3,10 @@ import FinalRecall from "./components/FinalRecall";
 import DemoTeacherInbox from "./components/DemoTeacherInbox";
 import FinalDiagnosisChecklist from "./components/FinalDiagnosisChecklist";
 import SubmissionChecklist from "./components/SubmissionChecklist";
-import ProgressMap, { mapSkills, TopbarMap } from "./components/ProgressMap";
+import ProgressMap, { levelNames, mapSkills, readyLevel, TopbarMap } from "./components/ProgressMap";
 import { buildPart, mapFeatures, readByRule, readText } from "../server/writingMap.mjs";
 import PracticeRound from "./components/PracticeRound";
+import MapReflection from "./components/MapReflection";
 import { effortTimes, minTaskWords } from "./lib/effort";
 import LessonEntryCheck from "./components/LessonEntryCheck";
 import LessonCheckIn from "./components/LessonCheckIn";
@@ -285,6 +286,11 @@ function App() {
   } | null>(null);
   // More practice on a part the student has chosen in the map, and the text when the practice began.
   const [practice, setPractice] = useState<{ skill: MapSkill; level: number; hint: string; draft: string } | null>(null);
+  // Parts the student has already been offered to practise in a chapter ("chapter:skill"): Edda
+  // suggests each part once, so that the suggestion never becomes a loop.
+  const [offeredPractice, setOfferedPractice] = useState<string[]>([]);
+  // The part the student last practised and how far it had come before, so that the map can say what changed.
+  const [practised, setPractised] = useState<{ skill: MapSkill; before: number } | null>(null);
   // Maps the student has chosen to show the teacher (a local demo), and the text of the map last shown.
   const [sharedMaps, setSharedMaps] = useState<DemoSharedMap[]>([]);
   const [sharedMapDraft, setSharedMapDraft] = useState<string | null>(null);
@@ -1152,6 +1158,30 @@ function App() {
 
   const currentAdvice = taskAdvice?.board === boardKey ? taskAdvice : null;
   // The chapter that taught the part the student has chosen to practise more.
+  function startPractice(skill: MapSkill) {
+    const part = shownMap?.find((item) => item.skill === skill);
+    setOfferedPractice((current) => current.includes(`${lessonIndex}:${skill}`) ? current : [...current, `${lessonIndex}:${skill}`]);
+    setPractised(null);
+    setPractice({ skill, level: part?.level ?? 0, hint: part?.next ?? "", draft });
+  }
+  // The part Edda suggests practising before the student goes on: the least developed of the parts
+  // gone through so far that is not yet green. The student can always go on instead.
+  const practiceFirst = hasProgressMap && !practice
+    ? [...(shownMap ?? [])]
+      .filter((part) => part.level < readyLevel && !offeredPractice.includes(`${lessonIndex}:${part.skill}`))
+      .sort((a, b) => a.level - b.level)[0] ?? null
+    : null;
+  const practiceFirstLabel = mapSkills.find(({ skill }) => skill === practiceFirst?.skill)?.label.toLocaleLowerCase("sv") ?? "";
+  // What the practice gave, read from the map the student sees.
+  const practisedNow = practised ? shownMap?.find((part) => part.skill === practised.skill)?.level : undefined;
+  const practisedLabel = mapSkills.find(({ skill }) => skill === practised?.skill)?.label ?? "";
+  const practiceGain = !practised || practisedNow === undefined
+    ? null
+    : practisedNow > practised.before
+      ? `${practisedLabel} gick från ${levelNames[practised.before]} till ${levelNames[practisedNow]}. ${practisedNow >= readyLevel ? "Den delen är grön nu." : "Ett steg kvar till grönt."}`
+      : practisedNow >= readyLevel
+        ? `${practisedLabel} är ${levelNames[practisedNow]}. Den delen är grön.`
+        : `${practisedLabel} är kvar på ${levelNames[practisedNow]}. Det du ändrade syns inte i Eddas läsning än. Du kan pröva en gång till eller gå vidare.`;
   const practiceLesson = lessons.find((item) => item.skillIds.length === 1 && item.skillIds[0] === practice?.skill) ?? lesson;
   return (
     <main
@@ -1790,10 +1820,11 @@ function App() {
                         hasRevised={draft !== practice.draft && draft.trim().length > 0}
                         loading={mapLoading}
                         onReadAgain={async () => {
-                          const practised = practice.skill;
-                          await assessProgress();
+                          const practisedSkill = practice.skill;
+                          const before = practice.level;
+                          if (await assessProgress()) setPractised({ skill: practisedSkill, before });
                           setPractice(null);
-                          setMapSelected(practised);
+                          setMapSelected(practisedSkill);
                         }}
                         onBack={() => setPractice(null)}
                       />
@@ -1812,12 +1843,14 @@ function App() {
                       isShared={progressMap !== null && sharedMapDraft === progressMap.draft}
                       shareError={mapShareError}
                       onOpenTeacherView={openTeacherInbox}
-                      onPractice={(skill) => {
-                        const part = shownMap?.find((item) => item.skill === skill);
-                        setPractice({ skill, level: part?.level ?? 0, hint: part?.next ?? "", draft });
-                      }}
+                      onPractice={startPractice}
+                      gain={practiceGain}
                     />
                     )}
+                    {!practice && lesson.exitTicket?.filter((step) => step.afterMap).map((step) => (
+                      // The student reads their own result: what the map shows and what to work on next.
+                      <MapReflection key={`${lessonIndex}-${step.title}`} onPractice={startPractice} parts={shownMap} priorEvidence={priorEvidence} step={step} />
+                    ))}
                   </BoardStep>
                 )}
               </BoardSequence>
@@ -1826,10 +1859,14 @@ function App() {
                   {freeNavigation && (
                     <button className="quiet-button" onClick={() => movePhase(Math.max(0, phaseIndex - 1))} disabled={phaseIndex === 0}>Tillbaka</button>
                   )}
+                  {/* While a part is not yet green, practising it is the main choice and going on the quiet one. */}
+                  {canAdvance && practiceFirst && (
+                    <button className="primary-button" onClick={() => startPractice(practiceFirst.skill)} type="button">{`Träna på ${practiceFirstLabel} först`}</button>
+                  )}
                   {phaseIndex < phases.length - 1 ? (
-                    canAdvance && <button className="primary-button" onClick={() => movePhase(phaseIndex + 1)}>Nästa steg <span aria-hidden="true">→</span></button>
+                    canAdvance && <button className={practiceFirst ? "quiet-button" : "primary-button"} onClick={() => movePhase(phaseIndex + 1)}>Nästa steg <span aria-hidden="true">→</span></button>
                   ) : lessonIndex < lessons.length - 1 ? (
-                    canAdvance && <button className="primary-button" onClick={() => selectLesson(lessonIndex + 1)}>Nästa kapitel <span aria-hidden="true">→</span></button>
+                    canAdvance && <button className={practiceFirst ? "quiet-button" : "primary-button"} onClick={() => selectLesson(lessonIndex + 1)}>Nästa kapitel <span aria-hidden="true">→</span></button>
                   ) : <span className="finish-label">Sista kapitlet</span>}
                 </div>
               </div>
