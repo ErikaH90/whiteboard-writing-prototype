@@ -203,6 +203,13 @@ export const lessons: Lesson[] = [
         focus: "textens delar och deras funktion",
       },
       {
+        learningProcess: "Självförklaring · Self-explanation",
+        title: "Varför tesen står tidigt",
+        question: "Tänk dig en text där tesen kommer först i sista stycket. Vad händer för läsaren, och varför? Förklara med egna ord.",
+        placeholder: "Förklara vad läsaren behöver veta tidigt, och varför...",
+        focus: "varför en tidig och tydlig tes hjälper läsaren att följa texten",
+      },
+      {
         learningProcess: "Metakognition och självbedömning",
         title: "Bedöm din inledning",
         question: "Vad i din inledning är du mest nöjd med, och vad var svårast att få till?",
@@ -263,6 +270,13 @@ export const lessons: Lesson[] = [
         question: "Vad är skillnaden mellan att bara påstå något och att förklara det? Ge ett kort exempel.",
         placeholder: "Förklara skillnaden och ge ett exempel...",
         focus: "skillnaden mellan ett påstående och ett förklarat argument",
+      },
+      {
+        learningProcess: "Självförklaring · Self-explanation",
+        title: "Varför förklaringen övertygar",
+        question: "Varför blir läsaren mer övertygad av ett skäl som förklaras än av ett skäl som bara påstås? Förklara med egna ord.",
+        placeholder: "Förklara vad förklaringen gör för läsaren...",
+        focus: "varför ett förklarat skäl övertygar mer än ett påstående",
       },
       {
         learningProcess: "Metakognition och självbedömning",
@@ -327,6 +341,13 @@ export const lessons: Lesson[] = [
         focus: "vad sambandsord är och hur ord kan visa ordning respektive motsats",
       },
       {
+        learningProcess: "Självförklaring · Self-explanation",
+        title: "Varför sambandsorden behövs",
+        question: "Vad händer för läsaren om sambandsorden saknas i en text, och varför blir texten lättare att följa när de finns? Förklara med egna ord.",
+        placeholder: "Förklara vad sambandsorden gör för läsaren...",
+        focus: "varför sambandsord hjälper läsaren att se hur tankarna hänger ihop",
+      },
+      {
         learningProcess: "Metakognition och självbedömning",
         title: "Utvärdera din egen textbindning",
         question: "Vilka sambandsord använde du mest i din text, och vad tycker du var svårast när du skulle variera din textbindning?",
@@ -389,6 +410,13 @@ export const lessons: Lesson[] = [
         focus: "två sätt att variera meningsstarter eller meningslängd",
       },
       {
+        learningProcess: "Självförklaring · Self-explanation",
+        title: "Varför variationen hjälper",
+        question: "Varför orkar läsaren mer av en text där meningarna börjar på olika sätt och är olika långa? Förklara med egna ord.",
+        placeholder: "Förklara vad variationen gör för läsaren...",
+        focus: "varför varierade meningar gör texten lättare och mer intressant att läsa",
+      },
+      {
         learningProcess: "Metakognition och självbedömning",
         title: "Utvärdera din egen meningsbyggnad",
         question: "Vilken förändring i dina meningar är du mest nöjd med i din text, och vad tyckte du var klurigast att variera?",
@@ -449,6 +477,13 @@ export const lessons: Lesson[] = [
         question: "Förklara med egna ord hur ett formellt språk påverkar hur din text uppfattas av läsaren.",
         placeholder: "Beskriv hur skiljetecken och formell ton påverkar texten...",
         focus: "hur formellt språk påverkar läsarens uppfattning av texten",
+      },
+      {
+        learningProcess: "Självförklaring · Self-explanation",
+        title: "Varför språkfelen spelar roll",
+        question: "Varför litar läsaren mer på en text utan språkfel? Förklara med egna ord vad felen gör med ditt budskap.",
+        placeholder: "Förklara vad språkfel gör med läsarens förtroende...",
+        focus: "varför språklig korrekthet påverkar läsarens förtroende för budskapet",
       },
       {
         learningProcess: "Metakognition och självbedömning",

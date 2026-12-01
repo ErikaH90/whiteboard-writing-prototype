@@ -47,10 +47,11 @@ describe("lesson progression", () => {
         "choice",
       ]);
       if (index < 5) {
-        // A short exit ticket: one question on what was learned and one on the student's own text.
-        expect(lesson.exitTicket).toHaveLength(2);
+        // A short exit ticket: remember, explain why, and judge the student's own text.
+        expect(lesson.exitTicket).toHaveLength(3);
         expect(lesson.exitTicket?.map((step) => step.learningProcess)).toEqual([
           "Återkallning · Retrieval practice",
+          "Självförklaring · Self-explanation",
           "Metakognition och självbedömning",
         ]);
       } else {

@@ -232,6 +232,7 @@ test("student completes the short chapter exit ticket", async ({ page }) => {
 
   const titles = [
     "Textens övergripande delar",
+    "Varför tesen står tidigt",
     "Bedöm din inledning",
   ];
 

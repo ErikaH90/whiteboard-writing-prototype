@@ -33,7 +33,7 @@ Text utifrån går inte att klistra in eller dra in i skrivytan eller i svarsfä
 
 - **En sak i taget, som eleven själv arbetar med.** Varje del av genomgången är en egen fråga som eleven besvarar i texten, så det finns inga långa sträckor där eleven bara läser.
 - **Inga lösa trådar.** Edda avslutar med en fråga bara när eleven kan svara på den, alltså när svaret behöver ett nytt försök. Efter ett svar på rätt spår avslutar hon med ett påstående.
-- **Kort avslutning.** Exit ticketen har två frågor: en om det eleven har lärt sig och en om den egna texten.
+- **Kort avslutning.** Exit ticketen har tre frågor: en om det eleven minns, en där eleven förklarar varför, och en om den egna texten.
 - **Ingen onödig väntan.** Bara rubrikerna på tavlan skrivs för hand; resten visas direkt.
 
 ## Kontrollfrågorna följer kapitlets innehåll
@@ -77,13 +77,30 @@ Elevens utkast är en pågående text från första momentet. Whiteboardens mode
 
 ## Exit ticket och kunskapsbefästning
 
-De fem första kapitlen avslutas med fem uppgifter i följande ordning:
+De fem första kapitlen avslutas med tre uppgifter i följande ordning:
 
 1. **Återkallning (Retrieval practice):** eleven hämtar kunskap ur minnet utan svarsalternativ.
-2. **Tillämpning (Interleaving):** eleven kopplar kapitlets kunskap till den egna texten och relevanta tidigare kunskaper.
-3. **Självförklaring (Self-explanation):** eleven förklarar varför strategin hjälper argumentationen eller läsaren.
-4. **Metakognition och självbedömning:** eleven bedömer sin egen utveckling och vad som varit svårt.
-5. **Framåtkoppling:** eleven förbereder hur kunskapen kan användas i nästa kapitel. I slutdiagnosen riktas överföringen mot framtida skrivuppgifter.
+2. **Självförklaring (Self-explanation):** eleven förklarar med egna ord varför strategin hjälper läsaren. Frågan ställer eleven inför ett läge ("vad händer för läsaren om …") så att svaret inte kan bli en upprepning av en regel.
+3. **Självbedömning:** eleven säger vad i den egna texten som fungerar och vad som var svårast, alltså sitt eget utvecklingsområde.
+
+De övriga delarna ligger på andra ställen i lektionen, så att eleven inte gör samma sak två gånger:
+
+- **Tillämpning** sker i träningen och i skrivuppgiften.
+- **Metakognition** bärs också av skrivkartan, som visas direkt efter exit ticketen.
+- **Framåtkoppling** är ersatt av återkallning: nästa kapitel börjar med en fråga utan ledtråd som bygger på det förra kapitlet.
+
+Tillsammans går eleven igenom stoffet på flera plan:
+
+| Plan | Var i lektionen |
+|---|---|
+| Minnas | Startfrågan, återkallningen utan stöd, exit ticketens första fråga |
+| Förstå | Självförklaringen i exit ticketen, kontrollfrågorna med eget svar |
+| Tillämpa | Träningsrundan och skrivuppgiften |
+| Analysera | Jämförelsen mellan enkelt och utvecklat exempel, leta i exempeltexten, felsökningen |
+| Värdera | Valet av det bättre exemplet, egenkontrollen, självbedömningen |
+| Skapa | Elevens egen text och slutdiagnosen |
+
+Målet är att eleven reflekterar, analyserar resultatet och själv pekar ut sina utvecklingsområden.
 
 Eleven besvarar en uppgift i taget och får kort, vägledande återkoppling efter ett aktivt svar. Vid ett svar som behöver utvecklas kan eleven försöka igen; efter två försök kan hen välja att gå vidare. Exit ticket är inte ett betyg. Frågor och svar ska vara specifika för kapitlet, men lärandegången återkommer för att befästa strategierna.
 
